@@ -22,6 +22,7 @@ layout: default
     </header>
 
     <article>
+      {% include slide_rule.liquid source="cv" caption="Education and research over the years. Hover over an entry to highlight its span." %}
       <div class="cv">
         {% for entry in site.data.cv %}
           <a class="anchor" id="{{ entry.title }}"></a>

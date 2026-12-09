@@ -125,10 +125,9 @@
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              <button id="light-toggle" class="panel-switch" title="Switch between night and day" aria-label="Switch between night and day">
+                <span class="ps-lamp" aria-hidden="true"></span>
+                <span class="ps-plate" aria-hidden="true"><span class="ps-nut"></span><span class="ps-bat"></span></span>
               </button>
             </li>
           {% endif %}

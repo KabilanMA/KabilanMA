@@ -2,7 +2,16 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
+  <header class="post-header survey-hero">
+    {% comment %} Faint topographic contours behind the name (survey sheet). {% endcomment %}
+    <svg class="contours" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke-opacity="0.22" stroke-width="1">
+      <path d="M210 150c0-28 30-46 58-40s44 34 30 56-52 30-70 18-18-20-18-34z"/>
+      <path d="M180 150c-2-48 42-80 92-72s76 54 56 94-84 56-118 36-28-34-30-58z"/>
+      <path d="M150 152c-6-70 54-114 126-104s110 76 84 134-120 82-170 54-36-50-40-84z"/>
+      <path d="M118 156c-10-92 66-150 162-136s146 100 112 176-160 108-226 70-44-66-48-110z"/>
+      <path d="M86 160c-14-114 80-186 200-168s182 124 140 218-198 134-280 86-54-82-60-136z"/>
+      <path d="M54 166c-18-136 96-222 238-200s218 148 168 260-236 160-334 102-66-98-72-162z"/>
+    </svg>
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
@@ -12,6 +21,13 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if site.survey %}
+      <div class="survey-coords">
+        <span><b>{{ site.survey.latitude }}</b> &middot; {{ site.survey.longitude }}</span>
+        {% if site.survey.place %}<span>{{ site.survey.place }}</span>{% endif %}
+        {% if site.survey.elevation %}<span>{{ site.survey.elevation }}</span>{% endif %}
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -39,10 +55,31 @@ layout: default
     {% endif %}
 
     <div class="clearfix">{{ content }}</div>
+    <script>
+      // Keep the "anime" pop-up list (_includes/anime_hover.liquid) on screen:
+      // it opens centred under the word, so near a screen edge (phones) it is
+      // shifted sideways to stay 16px inside the viewport.
+      document.querySelectorAll('.anime-hover').forEach(function (word) {
+        var list = word.querySelector('.anime-hover-list');
+        if (!list) return;
+        var place = function () {
+          list.style.transform = 'translateX(-50%)';
+          var r = list.getBoundingClientRect();
+          var margin = 16;
+          var shift = 0;
+          if (r.left < margin) shift = margin - r.left;
+          else if (r.right > window.innerWidth - margin) shift = window.innerWidth - margin - r.right;
+          list.style.transform = 'translateX(calc(-50% + ' + shift + 'px))';
+        };
+        ['mouseenter', 'focusin', 'touchstart'].forEach(function (type) {
+          word.addEventListener(type, place, { passive: true });
+        });
+      });
+    </script>
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
-      <h2>
+      <h2 class="home-section">
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
       {% include news.liquid limit=true %}
@@ -50,7 +87,7 @@ layout: default
 
     <!-- Latest posts -->
     {% if site.latest_posts.enabled %}
-      <h2>
+      <h2 class="home-section">
         <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
       </h2>
       {% include latest_posts.liquid %}
@@ -58,7 +95,7 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
+      <h2 class="home-section">
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
       </h2>
       {% include selected_papers.liquid %}
@@ -66,7 +103,7 @@ layout: default
 
     <!-- Travel map -->
     {% if page.travel_map %}
-      {% comment %} <h2>Places I've Been</h2> {% endcomment %}
+      <h2 class="home-section">Have we met before?</h2>
       {% include travel_map.liquid %}
     {% endif %}
 

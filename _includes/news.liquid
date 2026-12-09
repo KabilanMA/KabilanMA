@@ -1,33 +1,55 @@
+{% comment %}
+  News list. Each item in _news/ can set, in its front matter:
+    icon: a Font Awesome solid icon name, e.g. stamp, microphone, trophy (default: newspaper)
+    win: true to show the icon in gold, for something won
+  With limit=true (About page) it shows the latest items with full dates;
+  otherwise (News page) it shows everything, grouped under year headings.
+{% endcomment %}
 <div class="news">
   {% assign published_news = site.news | where_exp: 'item', 'item.date <= site.time' %}
   {% if published_news != empty %}
     {% assign news_size = published_news | size %}
+    {% assign news = published_news | reverse %}
+    {% if include.limit and site.announcements.limit %}
+      {% assign news_limit = site.announcements.limit %}
+    {% else %}
+      {% assign news_limit = news_size %}
+    {% endif %}
     <div
-      class="table-responsive"
+      class="news-list"
       {% if include.limit and site.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
+        style="max-height: 60vw; overflow-y: auto"
       {% endif %}
     >
-      <table class="table table-sm table-borderless">
-        {% assign news = published_news | reverse %}
-        {% if include.limit and site.announcements.limit %}
-          {% assign news_limit = site.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
-        {% for item in news limit: news_limit %}
-          <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
-            <td>
-              {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-              {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
-      </table>
+      {% assign current_year = '' %}
+      {% for item in news limit: news_limit %}
+        {% unless include.limit %}
+          {% assign item_year = item.date | date: '%Y' %}
+          {% if item_year != current_year %}
+            <h3 class="news-year">{{ item_year }}</h3>
+            {% assign current_year = item_year %}
+          {% endif %}
+        {% endunless %}
+        <div class="news-row">
+          <span class="news-icon ic-{{ item.icon | default: 'newspaper' }}{% if item.win %} win{% endif %}">
+            <i class="fa-solid fa-{{ item.icon | default: 'newspaper' }}" aria-hidden="true"></i>
+          </span>
+          <span class="news-date">
+            {%- if include.limit -%}
+              {{ item.date | date: '%b %-d, %Y' }}
+            {%- else -%}
+              {{ item.date | date: '%b %-d' }}
+            {%- endif -%}
+          </span>
+          <div class="news-text">
+            {% if item.inline %}
+              {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+            {% else %}
+              <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
     </div>
   {% else %}
     <p>No news so far...</p>

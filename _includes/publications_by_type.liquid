@@ -5,12 +5,45 @@
     exclude: comma-separated pubtypes to skip (e.g. "abstract")
     only: comma-separated pubtypes to show; all others are skipped
     heading_tag: tag for the group headings (default h1)
+    jump: true to show filter buttons (All + one per type, with counts)
 {% endcomment %}
-{% assign pub_sections = 'conference:Conferences,workshop:Workshops,journal:Journal Articles,abstract:Talk Abstracts' | split: ',' %}
+{% assign pub_sections = 'conference:Conference Papers,workshop:Workshop Papers,journal:Journal Articles,abstract:Extended Abstracts' | split: ',' %}
 {% assign pub_exclude = include.exclude | default: '' | split: ',' %}
 {% assign pub_only = include.only | default: '' | split: ',' %}
 {% assign pub_heading_tag = include.heading_tag | default: 'h1' %}
-<div class="publications">
+{% if include.jump %}
+  {% capture total %}{% bibliography_count --query @* %}{% endcapture %}
+  <div class="pub-jump" role="group" aria-label="Filter publications by type">
+    <button type="button" data-filter="all" aria-pressed="true">All<span>{{ total | strip }}</span></button>
+    {% for section in pub_sections %}
+      {% assign pubtype = section | split: ':' | first %}
+      {% assign heading = section | split: ':' | last %}
+      {% capture count %}{% bibliography_count --query @*[pubtype={{ pubtype }}] %}{% endcapture %}
+      {% assign count = count | strip | plus: 0 %}
+      {% if count > 0 %}
+        <button type="button" data-filter="{{ pubtype }}" aria-pressed="false">{{ heading }}<span>{{ count }}</span></button>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <script>
+    // Show only the chosen publication type; "All" (or clicking the active
+    // type again) shows everything. Works alongside the search box, which
+    // hides individual papers inside the visible sections.
+    document.querySelectorAll('.pub-jump button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.dataset.filter;
+        if (filter !== 'all' && button.getAttribute('aria-pressed') === 'true') filter = 'all';
+        document.querySelectorAll('.pub-jump button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.filter === filter ? 'true' : 'false');
+        });
+        document.querySelectorAll('.pub-section').forEach(function (section) {
+          section.hidden = filter !== 'all' && section.dataset.pubtype !== filter;
+        });
+      });
+    });
+  </script>
+{% endif %}
+<div class="publications pub-rows">
   {% for section in pub_sections %}
     {% assign pubtype = section | split: ':' | first %}
     {% assign heading = section | split: ':' | last %}
@@ -25,8 +58,13 @@
     {% capture count %}{% bibliography_count --query @*[pubtype={{ pubtype }}] %}{% endcapture %}
     {% assign count = count | strip | plus: 0 %}
     {% if count > 0 %}
-      <{{ pub_heading_tag }}>{{ heading }}</{{ pub_heading_tag }}>
-      {% bibliography --query @*[pubtype={{ pubtype }}] %}
+      <section class="pub-section" data-pubtype="{{ pubtype }}">
+        <div class="pub-type-head" id="pubtype-{{ pubtype }}">
+          <{{ pub_heading_tag }}>{{ heading }}</{{ pub_heading_tag }}>
+          <span class="pub-count">{{ count }} {% if count == 1 %}work{% else %}works{% endif %}</span>
+        </div>
+        {% bibliography --group_by none --query @*[pubtype={{ pubtype }}] %}
+      </section>
     {% endif %}
   {% endfor %}
 </div>

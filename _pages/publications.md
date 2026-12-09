@@ -17,4 +17,6 @@ nav_order: 2
 
 {% include bib_search.liquid %}
 
-{% include publications_by_type.liquid %}
+{% include slide_rule.liquid source="publications" caption="Hover over a paper to move the cursor to its year." %}
+
+{% include publications_by_type.liquid jump=true %}

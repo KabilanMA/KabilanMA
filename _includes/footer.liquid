@@ -1,7 +1,30 @@
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      &copy; Copyright {{ site.time | date: '%Y' }}
+{% comment %}
+  Footer styled as the margin of a survey sheet: the page title, the
+  coordinates from `survey:` in _config.yml, copyright, and last update.
+{% endcomment %}
+{% assign sheet_title = page.title %}
+{% if page.permalink == '/' %}
+  {% assign sheet_title = 'About' %}
+{% else %}
+  {% assign survey_pages = site.pages | where: 'nav', true | where_exp: 'p', 'p.autogen == nil' %}
+  {% for p in survey_pages %}
+    {% if p.permalink contains '/blog/' %}{% assign p_url = '/blog/' %}{% else %}{% assign p_url = p.url %}{% endif %}
+    {% if page.url contains p_url %}
+      {% assign sheet_title = p.title %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% capture survey_footer %}
+  <div class="container survey-footer">
+    <span>
+      {{- sheet_title | slice: 0 | upcase -}}{{- sheet_title | slice: 1, 100 -}}
+    </span>
+    {% if site.survey %}
+      <span><b>{{ site.survey.latitude }}</b> &middot; {{ site.survey.longitude }}</span>
+    {% endif %}
+    <span>
+      &copy; {{ site.time | date: '%Y' }}
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}. {{ site.footer_text }}
@@ -9,27 +32,20 @@
         <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
       {% endif %}
       {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
+        Last updated {{ 'now' | date: '%b %-d, %Y' }}.
       {% endif %}
-    </div>
+    </span>
+  </div>
+{% endcapture %}
+{% if site.footer_fixed %}
+  <footer class="fixed-bottom" role="contentinfo">
+    {{ survey_footer }}
   </footer>
 {% else %}
   <footer class="sticky-bottom mt-5" role="contentinfo">
     {% if site.newsletter.enabled %}
       {% include scripts/newsletter.liquid %}
     {% endif %}
-
-    <div class="container">
-      &copy; Copyright {{ site.time | date: '%Y' }}
-      {{ site.first_name }}
-      {{ site.middle_name }}
-      {{ site.last_name }}. {{ site.footer_text }}
-      {% if site.impressum_path %}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-      {% endif %}
-      {% if site.last_updated %}
-        Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-      {% endif %}
-    </div>
+    {{ survey_footer }}
   </footer>
 {% endif %}

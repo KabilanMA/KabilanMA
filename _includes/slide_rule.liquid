@@ -1,0 +1,164 @@
+{% comment %}
+  Slide-rule timeline. Draws itself from what is already on the page:
+    source="publications": every `.publications .wl[data-year]` (see _layouts/bib.liquid)
+    source="cv":           every `.cv [data-span]` holding a range like "09/2024 – 05/2025"
+                           (see _includes/cv/time_table.liquid)
+  Hovering or focusing an item moves the cursor to it.
+  Parameters: source (required), caption (optional).
+{% endcomment %}
+<div class="slide-rule-sentinel" aria-hidden="true"></div>
+<div class="slide-rule-wrap" data-source="{{ include.source }}">
+  <div class="slide-rule" aria-hidden="true">
+    <div class="sr-ticks"></div>
+    <div class="sr-years"></div>
+    <div class="sr-slide"><div class="sr-lane"></div></div>
+    <div class="sr-cursor"></div>
+  </div>
+  <div class="sr-caption">
+    <span>{{ include.caption }}</span>
+    <span class="sr-legend"></span>
+  </div>
+</div>
+<script>
+  // Hairline under the slide rule once it is pinned to the top (wide screens).
+  (function () {
+    var sentinel = document.querySelector('.slide-rule-sentinel');
+    var wrap = document.querySelector('.slide-rule-wrap');
+    if (!sentinel || !wrap || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(
+      function (entries) {
+        wrap.classList.toggle('is-stuck', !entries[0].isIntersecting);
+      },
+      { rootMargin: '-57px 0px 0px 0px' }
+    ).observe(sentinel);
+  })();
+
+  (function () {
+    if (window.slideRuleReady) return;
+    window.slideRuleReady = true;
+
+    var TYPES = {
+      conference: 'Conference',
+      workshop: 'Workshop',
+      journal: 'Journal',
+      abstract: 'Abstract',
+    };
+    var now = new Date();
+    var NOW = now.getFullYear() + now.getMonth() / 12;
+
+    function parsePoint(text, isEnd) {
+      if (/present|now/i.test(text)) return NOW;
+      var my = text.match(/(\d{1,2})\s*\/\s*(\d{4})/);
+      if (my) return +my[2] + (+my[1] - 1 + (isEnd ? 1 : 0)) / 12;
+      var y = text.match(/(\d{4})/);
+      if (y) return +y[1] + (isEnd ? 0.5 : 0);
+      return null;
+    }
+    function parseSpan(text) {
+      var parts = text.replace(/&ndash;|&mdash;/g, '–').split(/\s*[–—]\s*|\s+-\s+/);
+      if (parts.length < 2) return null;
+      var s = parsePoint(parts[0], false),
+        e = parsePoint(parts[1], true);
+      return s !== null && e !== null && e > s ? { s: s, e: e } : null;
+    }
+
+    function build(wrap) {
+      var source = wrap.dataset.source;
+      var items = [];
+      if (source === 'publications') {
+        var byYear = {};
+        document.querySelectorAll('.publications .wl[data-year]').forEach(function (el) {
+          var y = parseInt(el.dataset.year, 10);
+          if (!y) return;
+          (byYear[y] = byYear[y] || []).push(el);
+        });
+        Object.keys(byYear).forEach(function (y) {
+          var list = byYear[y];
+          list.forEach(function (el, i) {
+            // Papers within the same year are spread evenly across that year.
+            items.push({ el: el, s: +y + (i + 1) / (list.length + 1), type: el.dataset.pubtype || 'conference' });
+          });
+        });
+      } else {
+        document.querySelectorAll('.cv [data-span]').forEach(function (el) {
+          var span = parseSpan(el.dataset.span);
+          if (span) items.push({ el: el, s: span.s, e: span.e });
+        });
+      }
+      if (!items.length) {
+        wrap.hidden = true;
+        return;
+      }
+
+      var lo = Math.min.apply(null, items.map(function (it) { return it.s; }));
+      var hi = Math.max.apply(null, items.map(function (it) { return it.e || it.s; }));
+      var y0 = Math.floor(lo),
+        y1 = Math.max(Math.ceil(hi), y0 + 3);
+      if (y1 === Math.floor(hi)) y1 += 1;
+      var n = y1 - y0;
+      var pct = function (v) { return ((v - y0) / n) * 100; };
+
+      var rule = wrap.querySelector('.slide-rule');
+      var maj = 100 / n,
+        min = maj / 4;
+      rule.querySelector('.sr-ticks').style.backgroundImage =
+        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' + maj + '%),' +
+        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' + min + '%)';
+
+      var years = '';
+      for (var y = y0; y <= y1; y++) {
+        years += '<span style="left:' + pct(y) + '%">' + (y === y0 ? y : "'" + String(y).slice(2)) + '</span>';
+      }
+      rule.querySelector('.sr-years').innerHTML = years;
+
+      var lane = rule.querySelector('.sr-lane');
+      var lanesEnd = [];
+      items
+        .slice()
+        .sort(function (a, b) { return a.s - b.s; })
+        .forEach(function (it) {
+          var m = document.createElement('i');
+          if (it.e) {
+            var row = 0;
+            while (lanesEnd[row] !== undefined && lanesEnd[row] > it.s && row < 2) row++;
+            lanesEnd[row] = it.e;
+            m.className = 'sr-bar';
+            m.style.left = pct(it.s) + '%';
+            m.style.width = pct(it.e) - pct(it.s) + '%';
+            m.style.top = 4 + row * 6 + 'px';
+          } else {
+            m.className = 'sr-dot sr-' + it.type;
+            m.style.left = pct(it.s) + '%';
+          }
+          lane.appendChild(m);
+          it.mark = m;
+        });
+
+      var cursor = rule.querySelector('.sr-cursor');
+      function point(it) {
+        cursor.style.left = 4 + (pct(it.s) / 100) * 92 + '%';
+        items.forEach(function (o) { o.mark.classList.toggle('on', o === it); });
+      }
+      items.forEach(function (it) {
+        it.el.addEventListener('mouseenter', function () { point(it); });
+        it.el.addEventListener('focusin', function () { point(it); });
+      });
+      point(items.reduce(function (a, b) { return b.s > a.s ? b : a; }));
+
+      if (source === 'publications') {
+        var seen = {};
+        items.forEach(function (it) { seen[it.type] = true; });
+        wrap.querySelector('.sr-legend').innerHTML = Object.keys(TYPES)
+          .filter(function (t) { return seen[t]; })
+          .map(function (t) { return '<span><i class="sr-dot sr-' + t + '"></i>' + TYPES[t] + '</span>'; })
+          .join('');
+      }
+    }
+
+    function init() {
+      document.querySelectorAll('.slide-rule-wrap').forEach(build);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

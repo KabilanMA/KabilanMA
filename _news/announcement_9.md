@@ -1,9 +1,10 @@
 ---
 layout: post
-title: 📄 Our Vectorization for Sparse Coiteration Work has been accepted at ARRAY'26 (Co-located \w PLDI'26)
+title: Our Vectorization for Sparse Coiteration Work has been accepted at ARRAY'26 (Co-located \w PLDI'26)
 date: 2026-05-11 15:59:00-0400
 inline: false
 related_posts: false
+icon: stamp
 ---
 
 An extended abstract about Vectorizing Sparse Coiteration was accepted at [ARRAY'26](https://pldi26.sigplan.org/home/ARRAY-2026) (co-located with [PLDI 2026](https://pldi26.sigplan.org/)).
