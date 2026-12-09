@@ -6,7 +6,7 @@ subtitle: PhD Student @VT CS
 
 profile:
   align: right
-  image: prof_pic.jpeg
+  image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
 
 news: true # includes a list of news items

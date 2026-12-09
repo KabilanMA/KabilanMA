@@ -16,8 +16,7 @@
       {% endif %}
     >
       {% for item in site.posts limit: latest_posts_limit %}
-        <div class="news-row">
-          <span class="news-icon ic-pen-nib"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>
+        <div class="news-row plain">
           <span class="news-date">{{ item.date | date: '%b %-d, %Y' }}</span>
           <div class="news-text">
             {% if item.redirect == blank %}

@@ -9,7 +9,6 @@
  ******************************************************************************/
 
 $mono-font: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-$slab-font: "Roboto Slab", Georgia, serif;
 
 // Slide-rule colours are the object's own (ivory and ink), in both themes.
 $rule-ivory: #f4efe2;
@@ -279,8 +278,18 @@ h2.home-section {
   color: var(--global-text-color-light);
 }
 
+// News and latest posts: no icon column (the emoji is part of the text).
+.news-row.plain {
+  grid-template-columns: 92px 1fr;
+}
+
 @media (max-width: 575px) {
-  .news-row {
+  .news-row.plain {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .news-row:not(.plain) {
     grid-template-columns: 32px 1fr;
     gap: 2px 12px;
 
@@ -617,10 +626,9 @@ html[data-theme="dark"] .slide-rule {
     }
 
     .title {
-      font-family: $slab-font;
-      font-weight: 400;
+      font-weight: 600;
       font-style: normal;
-      font-size: 1.08rem;
+      font-size: 1rem;
       line-height: 1.3;
       color: var(--global-text-color);
     }
@@ -686,8 +694,7 @@ html[data-theme="dark"] .slide-rule {
       margin-top: 6px;
 
       a.btn {
-        font-family: $mono-font;
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         text-transform: none;
         color: var(--global-theme-color);
         border: 0;

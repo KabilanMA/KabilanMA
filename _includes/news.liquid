@@ -1,7 +1,5 @@
 {% comment %}
-  News list. Each item in _news/ can set, in its front matter:
-    icon: a Font Awesome solid icon name, e.g. stamp, microphone, trophy (default: newspaper)
-    win: true to show the icon in gold, for something won
+  News list. Each item starts with its own emoji in _news/ (e.g. 📄, 🎤, 🏆).
   With limit=true (About page) it shows the latest items with full dates;
   otherwise (News page) it shows everything, grouped under year headings.
 {% endcomment %}
@@ -30,10 +28,7 @@
             {% assign current_year = item_year %}
           {% endif %}
         {% endunless %}
-        <div class="news-row">
-          <span class="news-icon ic-{{ item.icon | default: 'newspaper' }}{% if item.win %} win{% endif %}">
-            <i class="fa-solid fa-{{ item.icon | default: 'newspaper' }}" aria-hidden="true"></i>
-          </span>
+        <div class="news-row plain">
           <span class="news-date">
             {%- if include.limit -%}
               {{ item.date | date: '%b %-d, %Y' }}
