@@ -30,5 +30,6 @@ RUN set -eux; \
     tlmgr --repository "${TL_REPO}" install \
         collection-latexrecommended collection-latexextra collection-fontsrecommended \
         collection-bibtexextra biber latexmk fontawesome5 fontawesome6 academicons; \
+    tlmgr path add; \
     cd /; rm -rf "$tmp"; \
     latexmk -v | head -1; pdflatex -version | head -1
