@@ -113,9 +113,11 @@
 \newcommand*{\cvtalk}[3]{\item \textbf{#1} \hfill {\itshape #3}\\ {\small #2}}
 
 \begin{document}
-\makecvtitle
-\vspace*{-16mm}
+% Own header instead of \makecvtitle: its look changes between moderncv versions
+% (v2.6+ greys the first name and its spacing differs), so the CV would render
+% differently in CI (TeX Live 2026) and the dev container (TeX Live 2022).
 \begin{center}
+{\color{black}\Huge\bfseries Kabilan Mahathevan}\\[4pt]
 \textbf{PhD Student in Computer Science}
 \end{center}
 \begin{center}

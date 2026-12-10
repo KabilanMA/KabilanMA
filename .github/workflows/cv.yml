@@ -38,6 +38,9 @@ jobs:
         # Full TeX Live; latexmk runs pdflatex + biber as many times as needed
         uses: xu-cheng/latex-action@v3
         with:
+          # Pinned TeX Live 2026 image (texlive-full:latest as of 2026-12-10), so CI matches the
+          # dev container (TL_YEAR in .devcontainer/Dockerfile). Bump both together.
+          docker_image: ghcr.io/xu-cheng/texlive-full@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
           working_directory: _cv
           root_file: main.tex
 
