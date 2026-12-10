@@ -5,16 +5,18 @@ on:
     branches:
       - master
       - main
+    # Only rebuild when the LaTeX sources change (ref.bib feeds the publication list)
     paths:
-      - "_cv/**"
-      - ".github/workflows/cv.yml"
+      - "_cv/**.tex"
+      - "_cv/**.bib"
   pull_request:
     branches:
       - master
       - main
     paths:
-      - "_cv/**"
-      - ".github/workflows/cv.yml"
+      - "_cv/**.tex"
+      - "_cv/**.bib"
+  # Manual rebuild from the Actions tab (e.g. after editing this workflow)
   workflow_dispatch:
 
 permissions:
