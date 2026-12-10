@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{black}
+\nopagenumbers{}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.915]{geometry}
+\usepackage{ragged2e}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{fontawesome5}
+
+% One bullet style for every list in the CV
+\setlist[itemize]{leftmargin=0.6cm, label={\textbullet}, itemsep=1pt, parsep=0pt, topsep=2pt}
+
+% Inline separator (math \cdot: scalable in every TeX install, unlike \textperiodcentered)
+\newcommand*{\cvsep}{\unskip\nobreak\enspace$\cdot$\enspace\ignorespaces}
+
+% Blue hyperlink
+\newcommand*{\cvlink}[2]{{\color{blue}\href{#1}{#2}}}
+
+%-------------------------------------------------------------------------------
+% Publications (biblatex + biber; entries come from ref.bib in file order)
+%-------------------------------------------------------------------------------
+\usepackage[backend=biber, style=numeric, sorting=none, maxnames=99,
+            giveninits=false, doi=true, url=false, isbn=false]{biblatex}
+\addbibresource{ref.bib}
+
+% Map website-style fields (al-folio) to biblatex fields:
+% abbr -> usera, award -> userb, badges -> userc
+\DeclareSourcemap{\maps[datatype=bibtex]{
+  \map{\step[fieldsource=abbr,   fieldtarget=usera]}
+  \map{\step[fieldsource=award,  fieldtarget=userb]}
+  \map{\step[fieldsource=badges, fieldtarget=userc]}
+}}
+
+% Bold my own name wherever it appears in an author list
+\newcommand*{\cvselffamily}{Mahathevan}
+\renewcommand*{\mkbibnamegiven}[1]{\ifdefstrequal{\namepartfamily}{\cvselffamily}{\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamefamily}[1]{\ifdefstrequal{\namepartfamily}{\cvselffamily}{\textbf{#1}}{#1}}
+
+\DeclareFieldFormat{cv:title}{\textbf{#1}}
+\DeclareFieldFormat{doi}{\href{https://doi.org/#1}{\color{blue}\small doi:{\urlstyle{same}\nolinkurl{#1}}}}
+\DeclareFieldFormat{note}{#1}
+\renewcommand*{\finentrypunct}{}
+
+\newbibmacro*{cv:venue}{%
+  \iffieldundef{usera}{}{%
+    \textbf{\printfield{usera}~\printfield{year}}%
+    \setunit{\addspace\textperiodcentered\addspace}}%
+  \iffieldundef{journaltitle}
+    {\printfield{booktitle}}
+    {\printfield{journaltitle}%
+     \iffieldundef{volume}{}{\setunit{\addcomma\space}\printtext{Vol.~}\printfield{volume}}%
+     \iffieldundef{number}{}{\setunit{\addcomma\space}\printtext{No.~}\printfield{number}}}%
+  \setunit{\addcomma\space}\printfield{pages}%
+  \iffieldundef{usera}{\setunit{\addcomma\space}\printfield{year}}{}%
+  \setunit{\addspace\textperiodcentered\addspace}\printfield{note}%
+  \setunit{\addspace\textperiodcentered\addspace}\printfield{doi}%
+  \finentry}
+
+\newbibmacro*{cv:entry}{%
+  \printfield[cv:title]{title}\newline
+  \printnames{author}\newline
+  {\small\usebibmacro{cv:venue}}%
+  \iffieldundef{userb}{}{\newline{\small\faTrophy\enspace\textit{\printfield{userb}}}}%
+  \iffieldundef{userc}{}{\newline{\small\faAward\enspace\textit{ACM Artifact Badges: \printfield{userc}}}}}
+
+\DeclareBibliographyDriver{inproceedings}{\usebibmacro{cv:entry}}
+\DeclareBibliographyDriver{article}{\usebibmacro{cv:entry}}
+
+\defbibenvironment{cvpubs}
+  {\list{\textbullet}%
+     {\setlength{\leftmargin}{0.6cm}% same indent as the other bullet lists
+      \setlength{\labelsep}{0.5em}%
+      \setlength{\labelwidth}{\dimexpr\leftmargin-\labelsep\relax}%
+      \setlength{\itemsep}{0.5em}%
+      \setlength{\parsep}{0pt}%
+      \setlength{\topsep}{0pt}}%
+   \raggedright}
+  {\endlist}
+  {\item}
+
+\name{Kabilan}{Mahathevan}
+
+% \customcventry[space after]{dates}{organization}{title}{location}{}{description}
+\newcommand*{\customcventry}[7][5pt]{
+\begin{tabular}{@{}l}
+{\bfseries #4} \
+{\itshape #3}
+\end{tabular}
+\hfill
+\begin{tabular}{l@{}}
+{\bfseries #5} \
+{\itshape #2}
+\end{tabular}
+\ifx&#7&%
+\else{\
+\begin{minipage}{\maincolumnwidth}%
+\small#7%
+\end{minipage}}\fi%
+\par\addvspace{#1}}
+
+% Talk entry: {title}{venue}{date}
+\newcommand*{\cvtalk}[3]{\item \textbf{#1} \hfill {\itshape #3}\\ {\small #2}}
+
+\begin{document}
+\makecvtitle
+\vspace*{-16mm}
+\begin{center}
+\textbf{PhD Student in Computer Science}
+\end{center}
+\begin{center}
+\small
+\faMobile\enspace +1 540-824-0189 \quad
+\faEnvelope\enspace \cvlink{mailto:kabilan@vt.edu}{kabilan@vt.edu} \quad
+\faMapMarker*\enspace Blacksburg, VA, USA \\[3pt]
+\faIcon{globe}\enspace \cvlink{https://kabilan.info}{kabilan.info} \quad
+\faGithub\enspace \cvlink{https://github.com/KabilanMA}{github.com/KabilanMA} \quad
+\faLinkedin\enspace \cvlink{https://www.linkedin.com/in/kabilan-dev/}{in/kabilan-dev} \quad
+\faGraduationCap\enspace \cvlink{https://scholar.google.com/citations?user=Qqy6DvYAAAAJ}{Google Scholar} \quad
+\faOrcid\enspace \cvlink{https://orcid.org/0009-0003-4980-4886}{0009-0003-4980-4886}
+\end{center}
+
+\section{Research Interests}
+Sparse Tensor Computation \cvsep High Performance Computing \cvsep Programming Languages \& Compilers \cvsep Program Analysis \& Testing \cvsep Machine Learning Systems
+
+\section{Education}
+\customcventry{2025 -- Present}{\cvlink{https://www.vt.edu/}{Virginia Tech}}{PhD in Computer Science}{Blacksburg, VA, USA}{}{
+\begin{itemize}
+\item GPA: \textbf{4.0/4.0} \cvsep Advisor: \cvlink{https://kirshanthans.github.io/}{Prof. Kirshanthan (``Krish'') Sundararajah}
+\item Pratt Fellow (2026/27). Research on construction and validation of sparse tensor compilers.
+\end{itemize}
+}
+
+\customcventry{2019 -- 2024}{\cvlink{https://uom.lk/}{University of Moratuwa}}{BSc (Hons) in Computer Science and Engineering}{Colombo, Sri Lanka}{}{
+\begin{itemize}
+\item GPA: \textbf{3.92/4.20} (First Class Honours) \cvsep Dean's List \cvsep Mahapola Merit Scholar
+\item Cohort Representative (5th and 6th semesters).
+\end{itemize}
+}
+
+% \customcventry{2016-2018}{}{G.C.E Advanced Level \normalfont (V/Vavuniya Tamil Madhya Maha Vidyalayam)}{Vavuniya, Sri Lanka}{}{
+% {\begin{itemize}[leftmargin=0.6cm, label={\textbullet}]
+% \item Merit Pass - Physical Science Stream
+% \item Z-Score: \textbf{1.9835}
+% \item National Rank: \textbf{557/32,304} (Top 1.7\%)
+% \end{itemize}}
+% }
+
+\section{Research Experience}
+\customcventry{09/2025 -- Present}{\cvlink{https://people.cs.vt.edu/~kabilan/}{Virginia Tech}}{PhD Researcher}{Blacksburg, VA, USA}{}{
+\begin{itemize}
+\item Built \textbf{Splyce}, an MLIR auto-vectorization framework for sparse--sparse coiteration loops. Its dual-path execution model uses selective predication to eliminate data-dependent branches, delivering \textbf{1.96--2.86$\times$ speedups} on synthetic inputs and consistent speedups on most real-world SuiteSparse matrices (PACT'26).
+\item Splyce's artifact earned all three ACM badges (Available, Functional, Reproduced) and \textbf{won the Chameleon Reproducibility Challenge} at PACT'26.
+\item Building \textbf{TenSure}, a fuzzing framework that tests sparse tensor compilers for correctness bugs (FUZZING'26 registered report).
+\item Optimizing sparse tensor computation for correctness and efficiency across heterogeneous hardware (CPU SIMD, GPUs).
+\end{itemize}}
+
+\customcventry{09/2024 -- 05/2025}{\cvlink{https://nus-test.github.io/}{TEST Lab, National University of Singapore}}{Visiting Research Scholar}{Singapore}{}{
+\begin{itemize}
+\item Worked on improving the performance of mutation testing for SQL queries.
+\item Contributed to \textbf{SQLFlex} (co-author, SIGMOD'26), a dialect-agnostic SQL parsing framework that combines grammar-based parsing with LLM-based clause- and expression-level segmentation. SQLFlex parses 91.55--100\% of queries across eight SQL dialects, outperforms SQLFluff (ANSI mode) by 63.68\% F1 in SQL linting, and outperforms SQLess by up to 10$\times$ in test-case reduction.
+\item Advisor: \cvlink{https://www.manuelrigger.at/}{Prof. Manuel Rigger}.
+\end{itemize}}
+
+\customcventry{07/2023 -- 06/2024}{\cvlink{https://cse.mrt.ac.lk/}{University of Moratuwa}}{Undergraduate Researcher}{Colombo, Sri Lanka}{}{
+\begin{itemize}
+\item Final-year project on fuzzing cloud PaaS systems: developed a fuzzing technique that systematically uncovers reconciliation bugs in Kubernetes.
+\item Built \textbf{BugsInKube}, a curated collection of real-world Kubernetes reconciliation bugs, published at APSEC'24.
+\item Advisors: \cvlink{https://sunimalr.staff.uom.lk/}{Dr. Sunimal Rathnayake} \& \cvlink{https://rshariffdeen.com/}{Dr. Ridwan Shariffdeen}.
+\end{itemize}}
+
+\section{Publications}
+\nocite{*}
+\printbibliography[heading=none, env=cvpubs]
+
+\section{Industry Experience}
+\customcventry{06/2024 -- 09/2024}{\cvlink{https://syscolabs.lk}{Sysco LABS}}{Software Engineer}{Colombo, Sri Lanka}{}{
+\begin{itemize}
+\item Developed features across the backend and frontend of a competition organization and judging platform.
+\item Built the unit, regression, and UI functional test suites and integrated them into the CI pipeline.
+\end{itemize}}
+
+\customcventry{01/2023 -- 06/2023}{\cvlink{https://thesoftwarepractice.com/}{The Software Practice}}{Software Development Engineer Intern}{Singapore}{}{
+\begin{itemize}
+\item Worked on \cvlink{https://www2.bca.gov.sg/LEAP}{\textbf{LEAP}}, a project for Singapore's Building and Construction Authority (\textbf{BCA}).
+\item Improved UI usability with the front-end team and created the project's full regression testing suite.
+\end{itemize}}
+
+\section{Talks \& Presentations}
+\begin{itemize}
+\cvtalk{Splyce: SIMD Vectorization of Sparse Coiteration}
+  {Conference talk, \cvlink{https://pact2026.github.io/}{PACT'26}, Chicago, IL}{Oct 2026}
+\cvtalk{Splyce: SIMD Vectorization of Sparse Coiteration}
+  {Invited talk, \cvlink{https://purduepl.github.io/seminars/2026/2026-10-9-seminar}{PurPL Seminar}, Purdue University}{Oct 2026}
+\cvtalk{Vectorizing Sparse Coiteration for Two-finger Loop Structure}
+  {\cvlink{https://pldi26.sigplan.org/home/ARRAY-2026}{ARRAY'26}, co-located with PLDI 2026}{Jun 2026}
+\cvtalk{TENSURE: Fuzzing Sparse Tensor Compilers}
+  {\cvlink{https://www.youtube.com/watch?v=DJcToVSBOtI}{FUZZING'26}, co-located with NDSS 2026, San Diego, CA}{Feb 2026}
+\cvtalk{TenSure: Fuzzing Sparse Tensor Compilers}
+  {Invited talk, \cvlink{https://purduepl.github.io/seminars/2026/2026-1-29-seminar}{PurPL Seminar}, Purdue University}{Jan 2026}
+\cvtalk{BugsInKube: A Collection of Reconciliation Bugs}
+  {APSEC 2024}{Dec 2024}
+\end{itemize}
+
+\section{Fellowships and Awards}
+\begin{itemize}
+\item \textbf{Winner, Chameleon Reproducibility Challenge}, PACT'26 (Splyce artifact; \cvlink{https://blog.chameleoncloud.org/posts/chameleon-newsletter-changelog-october-2026/}{featured in newsletter}) \hfill 2026
+\item \textbf{Pratt Fellowship}, College of Engineering, Virginia Tech \hfill 2026/27
+\item \textbf{Student Travel Grants}: ACM and VT GPSS (PACT'26), PLMW (PLDI'26) \hfill 2026
+\item \textbf{Mahapola Merit Scholarship}, Government of Sri Lanka \hfill 2020 -- 2024
+\end{itemize}
+
+\section{Teaching Experience}
+\customcventry{08/2025 -- Present}{\cvlink{https://www.vt.edu/}{Virginia Tech}}{Graduate Teaching Assistant}{Blacksburg, VA, USA}{}{
+\begin{itemize}
+\item CS 4104 Data and Algorithm Analysis (Fall 2026) \cvsep CS 1064 Introduction to Programming in Python (Fall 2025)
+\end{itemize}}
+
+\customcventry{07/2023 -- 06/2024}{\cvlink{https://cse.mrt.ac.lk/}{University of Moratuwa}}{Teaching Assistant}{Colombo, Sri Lanka}{}{
+\begin{itemize}
+\item CS 3063 Theory of Computing \cvsep CS 2043 Operating Systems \cvsep CS 3043 Database Systems
+\end{itemize}}
+
+\section{Professional Service}
+\begin{itemize}
+\item \textbf{Artifact Evaluation Committee}:
+  \cvlink{https://popl27.sigplan.org/track/POPL-2027-artifact-evaluation}{POPL'27},
+  \cvlink{https://ppopp27.sigplan.org/track/PPoPP-2027-artifact-evaluation}{PPoPP'27},
+  \cvlink{https://www.usenix.org/conference/fast25/call-for-artifacts}{FAST'25}
+\item \textbf{Mentor}, \cvlink{https://github.com/sqlancer/sqlancer/wiki/GSoC-2025-Ideas\#enhancing-sqlancer-with-external-reducer-support}{Google Summer of Code 2025}, SQLancer (external test-case reducer support)
+\end{itemize}
+
+\section{Technical Skills}
+\begin{itemize}
+\item \textbf{Languages}: C++, Python, Java, CUDA/HIP, SQL, Lean
+\item \textbf{Compilers \& HPC}: LLVM, MLIR, sparse tensor compilation, SIMD vectorization, GPU programming
+\item \textbf{Testing \& Analysis}: Fuzzing, mutation testing, test-case reduction, CI testing
+\item \textbf{Systems \& Data}: Kubernetes, relational database systems
+\end{itemize}
+
+% \section{Languages}
+% \begin{multicols}{3}
+%     \begin{itemize}[label=\textbullet]
+%     \item \textbf{English} [Fluent]
+%     \item {\textbf{Tamil} [Native]}
+%     \end{itemize}
+% \end{multicols}
+
+% \section{Extra-curricular Activities}
+% \customcventry{01/2019 ‐ 01/2022}{{{}}}{Volunteered teaching work for under-privileged remote areas.}{}{}{
+% {\begin{itemize}[leftmargin=0.6cm, label={\textbullet}]
+% \item Volunteered in All University Student Development Association - Vavuniya (AUSDAV)
+% \item Teaching secondary school classes to underprivileged students from remote areas.
+% \item Conducting annual evaluation exam of GCE A/L in the northern province.
+% \end{itemize}}}
+
+% \vspace{5pt}
+
+% \customcventry{08/2010 ‐ 12/2014}{{\color{blue}\href{https://delightful-licorice-d3ecf6.netlify.app/}{}}}{Badminton}{}{}{
+% {\begin{itemize}[leftmargin=0.6cm, label={\textbullet}]
+% \item Two times (2012, 2013) Provincial Level (Northern Province) Champion.
+% \end{itemize}}}
+
+\end{document}

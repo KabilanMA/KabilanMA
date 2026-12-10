@@ -1,0 +1,71 @@
+name: Build CV
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "_cv/**"
+      - ".github/workflows/cv.yml"
+  pull_request:
+    branches:
+      - master
+      - main
+    paths:
+      - "_cv/**"
+      - ".github/workflows/cv.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the compiled PDF
+  actions: write # trigger the site deploy workflow
+
+concurrency:
+  group: cv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX 📄
+        # Full TeX Live; latexmk runs pdflatex + biber as many times as needed
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: _cv
+          root_file: main.tex
+
+      - name: Upload PDF artifact 📦
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: _cv/main.pdf
+
+      - name: Commit PDF to site 💾
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          cp _cv/main.pdf assets/pdf/cv_pdf.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pdf/cv_pdf.pdf
+          if git diff --cached --quiet; then
+            echo "CV PDF unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Update CV PDF from ${GITHUB_SHA::7}"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger site deploy 🚀
+        # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"

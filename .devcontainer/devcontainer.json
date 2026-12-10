@@ -19,8 +19,15 @@
 
   "customizations": {
     "vscode": {
-      "extensions": ["esbenp.prettier-vscode", "sissel.shopify-liquid", "yzhang.markdown-all-in-one"],
+      "extensions": ["esbenp.prettier-vscode", "sissel.shopify-liquid", "yzhang.markdown-all-in-one", "James-Yu.latex-workshop"],
       "settings": {
+        // LaTeX Workshop: build with latexmk (runs biber automatically), keep build files out of the way
+        "latex-workshop.latex.recipe.default": "latexmk",
+        "latex-workshop.latex.autoBuild.run": "onSave",
+        "[latex]": {
+          "editor.defaultFormatter": "James-Yu.latex-workshop",
+          "editor.formatOnSave": false
+        },
         // use prettier code formatter as default formatter
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "prettier.configPath": ".prettierrc",
