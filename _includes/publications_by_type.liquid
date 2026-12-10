@@ -14,14 +14,19 @@
 {% if include.jump %}
   {% capture total %}{% bibliography_count --query @* %}{% endcapture %}
   <div class="pub-jump" role="group" aria-label="Filter publications by type">
-    <button type="button" data-filter="all" aria-pressed="true">All<span>{{ total | strip }}</span></button>
+    <button type="button" data-filter="all" aria-pressed="true">
+      All<span>{{ total | strip }}</span>
+    </button>
     {% for section in pub_sections %}
       {% assign pubtype = section | split: ':' | first %}
       {% assign heading = section | split: ':' | last %}
       {% capture count %}{% bibliography_count --query @*[pubtype={{ pubtype }}] %}{% endcapture %}
       {% assign count = count | strip | plus: 0 %}
       {% if count > 0 %}
-        <button type="button" data-filter="{{ pubtype }}" aria-pressed="false">{{ heading }}<span>{{ count }}</span></button>
+        <button type="button" data-filter="{{ pubtype }}" aria-pressed="false">
+          {{ heading -}}
+          <span>{{ count }}</span>
+        </button>
       {% endif %}
     {% endfor %}
   </div>
@@ -61,7 +66,10 @@
       <section class="pub-section" data-pubtype="{{ pubtype }}">
         <div class="pub-type-head" id="pubtype-{{ pubtype }}">
           <{{ pub_heading_tag }}>{{ heading }}</{{ pub_heading_tag }}>
-          <span class="pub-count">{{ count }} {% if count == 1 %}work{% else %}works{% endif %}</span>
+          <span class="pub-count">
+            {{- count }}
+            {% if count == 1 %}work{% else %}works{% endif -%}
+          </span>
         </div>
         {% bibliography --group_by none --query @*[pubtype={{ pubtype }}] %}
       </section>

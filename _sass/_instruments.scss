@@ -187,29 +187,65 @@ footer.sticky-bottom {
 // One colour per kind of event: [icon name, light-theme colour, dark-theme colour].
 // The circle behind each icon is a tint of the same colour.
 $icon-colors: (
-  "stamp": (#2563eb, #7aa7ff),
+  "stamp": (
+    #2563eb,
+    #7aa7ff,
+  ),
   // paper accepted
-  "microphone": (#9333ea, #c49bff),
+  "microphone": (
+    #9333ea,
+    #c49bff,
+  ),
   // talk
-  "flask": (#0d9488, #4fd1c1),
+  "flask": (
+    #0d9488,
+    #4fd1c1,
+  ),
   // artifact evaluation
-  "graduation-cap": (#4f46e5, #a5a0ff),
+  "graduation-cap": (
+    #4f46e5,
+    #a5a0ff,
+  ),
   // degree
-  "briefcase": (#b45309, #f0a35e),
+  "briefcase": (
+    #b45309,
+    #f0a35e,
+  ),
   // position
-  "microscope": (#0891b2, #5ccfe6),
+  "microscope": (
+    #0891b2,
+    #5ccfe6,
+  ),
   // research visit
-  "plane": (#e11d48, #ff7a93),
+  "plane": (
+    #e11d48,
+    #ff7a93,
+  ),
   // travel grant
-  "pen-nib": (#16a34a, #5fd68a),
+  "pen-nib": (
+    #16a34a,
+    #5fd68a,
+  ),
   // blog post
-  "trophy": (#d97706, #fbbf24),
+  "trophy": (
+    #d97706,
+    #fbbf24,
+  ),
   // won
-  "medal": (#ca8a04, #facc15),
+  "medal": (
+    #ca8a04,
+    #facc15,
+  ),
   // fellowship
-  "award": (#c2410c, #fb923c),
+  "award": (
+    #c2410c,
+    #fb923c,
+  ),
   // scholarship
-  "newspaper": (#64748b, #a3b1c2),
+  "newspaper": (
+    #64748b,
+    #a3b1c2,
+  ),
 );
 
 .news-icon {

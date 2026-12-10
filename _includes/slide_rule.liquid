@@ -90,20 +90,36 @@
         return;
       }
 
-      var lo = Math.min.apply(null, items.map(function (it) { return it.s; }));
-      var hi = Math.max.apply(null, items.map(function (it) { return it.e || it.s; }));
+      var lo = Math.min.apply(
+        null,
+        items.map(function (it) {
+          return it.s;
+        })
+      );
+      var hi = Math.max.apply(
+        null,
+        items.map(function (it) {
+          return it.e || it.s;
+        })
+      );
       var y0 = Math.floor(lo),
         y1 = Math.max(Math.ceil(hi), y0 + 3);
       if (y1 === Math.floor(hi)) y1 += 1;
       var n = y1 - y0;
-      var pct = function (v) { return ((v - y0) / n) * 100; };
+      var pct = function (v) {
+        return ((v - y0) / n) * 100;
+      };
 
       var rule = wrap.querySelector('.slide-rule');
       var maj = 100 / n,
         min = maj / 4;
       rule.querySelector('.sr-ticks').style.backgroundImage =
-        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' + maj + '%),' +
-        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' + min + '%)';
+        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' +
+        maj +
+        '%),' +
+        'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px ' +
+        min +
+        '%)';
 
       var years = '';
       for (var y = y0; y <= y1; y++) {
@@ -115,7 +131,9 @@
       var lanesEnd = [];
       items
         .slice()
-        .sort(function (a, b) { return a.s - b.s; })
+        .sort(function (a, b) {
+          return a.s - b.s;
+        })
         .forEach(function (it) {
           var m = document.createElement('i');
           if (it.e) {
@@ -137,20 +155,36 @@
       var cursor = rule.querySelector('.sr-cursor');
       function point(it) {
         cursor.style.left = 4 + (pct(it.s) / 100) * 92 + '%';
-        items.forEach(function (o) { o.mark.classList.toggle('on', o === it); });
+        items.forEach(function (o) {
+          o.mark.classList.toggle('on', o === it);
+        });
       }
       items.forEach(function (it) {
-        it.el.addEventListener('mouseenter', function () { point(it); });
-        it.el.addEventListener('focusin', function () { point(it); });
+        it.el.addEventListener('mouseenter', function () {
+          point(it);
+        });
+        it.el.addEventListener('focusin', function () {
+          point(it);
+        });
       });
-      point(items.reduce(function (a, b) { return b.s > a.s ? b : a; }));
+      point(
+        items.reduce(function (a, b) {
+          return b.s > a.s ? b : a;
+        })
+      );
 
       if (source === 'publications') {
         var seen = {};
-        items.forEach(function (it) { seen[it.type] = true; });
+        items.forEach(function (it) {
+          seen[it.type] = true;
+        });
         wrap.querySelector('.sr-legend').innerHTML = Object.keys(TYPES)
-          .filter(function (t) { return seen[t]; })
-          .map(function (t) { return '<span><i class="sr-dot sr-' + t + '"></i>' + TYPES[t] + '</span>'; })
+          .filter(function (t) {
+            return seen[t];
+          })
+          .map(function (t) {
+            return '<span><i class="sr-dot sr-' + t + '"></i>' + TYPES[t] + '</span>';
+          })
           .join('');
       }
     }

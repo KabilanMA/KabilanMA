@@ -1,6 +1,11 @@
 <ul class="card-text font-weight-light list-group list-group-flush">
   {% for content in entry.contents %}
-    <li class="list-group-item"{% if content.year %} data-span="{{ content.year | strip_html | strip }}"{% endif %}>
+    <li
+      class="list-group-item"
+      {% if content.year %}
+        data-span="{{ content.year | strip_html | strip }}"
+      {% endif %}
+    >
       <div class="row">
         {% if content.year %}
           <div class="col-xs-2 cl-sm-2 col-md-2 text-center" style="width: 75px">

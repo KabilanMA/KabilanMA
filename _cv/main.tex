@@ -8,7 +8,15 @@
 \usepackage{multicol}
 \usepackage{enumitem}
 \usepackage{amssymb}
-\usepackage{fontawesome5}
+% Icons: newer moderncv (TeX Live 2025+, used in CI) loads fontawesome6 itself, and
+% loading fontawesome5 on top of it is a fatal error. Older moderncv (Debian's
+% TeX Live 2022, used in the dev container) does not, so load fontawesome5 there.
+% The location marker is the only icon used here whose name differs between them.
+\makeatletter
+\@ifpackageloaded{fontawesome6}
+  {\newcommand*{\cvlocationicon}{\faLocationDot}}
+  {\usepackage{fontawesome5}\newcommand*{\cvlocationicon}{\faMapMarker*}}
+\makeatother
 
 % One bullet style for every list in the CV
 \setlist[itemize]{leftmargin=0.6cm, label={\textbullet}, itemsep=1pt, parsep=0pt, topsep=2pt}
@@ -114,7 +122,7 @@
 \small
 \faMobile\enspace +1 540-824-0189 \quad
 \faEnvelope\enspace \cvlink{mailto:kabilan@vt.edu}{kabilan@vt.edu} \quad
-\faMapMarker*\enspace Blacksburg, VA, USA \\[3pt]
+\cvlocationicon\enspace Blacksburg, VA, USA \\[3pt]
 \faIcon{globe}\enspace \cvlink{https://kabilan.info}{kabilan.info} \quad
 \faGithub\enspace \cvlink{https://github.com/KabilanMA}{github.com/KabilanMA} \quad
 \faLinkedin\enspace \cvlink{https://www.linkedin.com/in/kabilan-dev/}{in/kabilan-dev} \quad

@@ -23,9 +23,15 @@ layout: default
     <p class="desc">{{ page.subtitle }}</p>
     {% if site.survey %}
       <div class="survey-coords">
-        <span><b>{{ site.survey.latitude }}</b> &middot; {{ site.survey.longitude }}</span>
-        {% if site.survey.place %}<span>{{ site.survey.place }}</span>{% endif %}
-        {% if site.survey.elevation %}<span>{{ site.survey.elevation }}</span>{% endif %}
+        <span
+          ><b>{{ site.survey.latitude }}</b> &middot; {{ site.survey.longitude -}}
+        </span>
+        {% if site.survey.place -%}
+          <span>{{ site.survey.place }}</span>
+        {%- endif %}
+        {% if site.survey.elevation -%}
+          <span>{{ site.survey.elevation }}</span>
+        {%- endif %}
       </div>
     {% endif %}
   </header>
