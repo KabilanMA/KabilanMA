@@ -11,8 +11,11 @@
     "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
       "packages": "build-essential,imagemagick,inotify-tools,jupyter-nbconvert,procps,ruby-full,zlib1g-dev"
     },
-    "ghcr.io/devcontainers-contrib/features/prettier:1": {}
+    // Node for Prettier; the versions pinned in package.json (incl. the Liquid plugin) are installed below
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
   },
+
+  "postCreateCommand": "npm install",
 
   // Optionally: run jekyll serve automatically on container entering using the Docker entrypoint
   "postAttachCommand": "./bin/entry_point.sh",

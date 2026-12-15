@@ -10,7 +10,7 @@
   author = {Kabilan Mahathevan and Poorna Gunathilaka and Kirshanthan Sundararajah},
   title = {Splyce: SIMD Vectorization of Sparse Coiteration},
   publisher = {Association for Computing Machinery},
-  booktitle = {Proceedings of the 35th ACM International Conference on Parallel Processing Techniques and Applications (PACT 2026)},
+  booktitle = {Proceedings of the 35th ACM International Conference on Parallel Architectures and Compilation Techniques (PACT 2026)},
   abstract={Sparse tensor contractions are bottlenecked by sparse-sparse coiteration loops that resist standard loop vectorization. We present Splyce, an auto-vectorization framework in MLIR that overcomes this through a dual-path execution model. By decoupling coordinate intersection from pointer management via selective predication, Splyce inherently eliminates data-dependent branches as a side effect, allowing modern superscalar engines to maximize instruction-level parallelism and hide memory latency.  Beyond simple branch elimination, our transformation exposes independent computation that can be executed concurrently, increasing functional-unit utilization that would otherwise be constrained by sequential dependencies. Evaluation across foundational sparse tensor kernels demonstrates performance ranging from 1.96x to 2.86x on synthetic inputs, with consistent speedups sustained across a vast majority of irregular real-world datasets from the SuiteSparse collection. Ultimately, Splyce demonstrates that by converting unpredictable control-flow into a predictable data stream, compiler-driven speculation can effectively reconcile the memory efficiency of compressed storage with the execution-unit throughput of modern superscalar architectures.},
   year = {2026},
   doi = {https://doi.org/10.1145/3838684.3846860},
@@ -19,15 +19,20 @@
   selected = {true}
 }
 
-@inproceedings{sqlflex,
+@article{sqlflex,
   abbr = {SIGMOD 2026},
   pubtype = {conference},
   author = {Junwen An and Kabilan Mahathevan and Manuel Rigger},
   title = {Dialect-Agnostic SQL Parsing via LLM-Based Segmentation},
   publisher = {Association for Computing Machinery},
-  booktitle = {Proceedings of the 45th ACM SIGMOD Symposium on Principles of Database Systems (PODS 2026)},
+  journal = {Proceedings of the ACM on Management of Data},
+  volume = {4},
+  number = {3},
+  articleno = {161},
+  pages = {1--28},
   abstract={SQL is a widely adopted language for querying data, which has led to the development of various SQL analysis and rewriting tools. However, due to the diversity of SQL dialects, such tools often fail when encountering unrecognized dialect-specific syntax. While Large Language Models (LLMs) have shown promise in understanding SQL queries, their inherent limitations in handling hierarchical structures and hallucination risks limit their direct applicability in parsing. To address these limitations, we propose SQLFlex, a novel query rewriting framework that integrates grammar-based parsing with LLM-based segmentation to parse diverse SQL dialects robustly. Our core idea is to decompose hierarchical parsing to sequential segmentation tasks, which better aligns with the strength of LLMs and improves output reliability through validation checks. Specifically, SQLFlex uses clause-level segmentation and expression-level segmentation as two strategies that decompose elements on different levels of a query. We extensively evaluated SQLFlex on both real-world use cases as well as in a standalone evaluation. In SQL linting, SQLFlex outperforms SQLFluff in ANSI mode by 63.68% in F1 score while matching its dialect-specific mode performance. In test case reduction, SQLFlex outperforms SQLess by up to 10 times in simplification rate. In the standalone evaluation, it parses 91.55% to 100% of queries across eight distinct dialects, outperforming all baseline parsers. We believe SQLFlex can serve as a foundation for many query analysis and rewriting use cases.},
-  doi={https://doi.org/10.1145/3802038},
+  doi={10.1145/3802038},
+  month = {may},
   year = {2026},
   pdf = {sqlflex.pdf}
 }

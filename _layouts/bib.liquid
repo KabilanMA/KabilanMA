@@ -2,7 +2,7 @@
 ---
 {% comment %}
   One publication, laid out like a museum wall label:
-  authors, title, venue, proceedings, award, links.
+  title, authors, venue, proceedings, award, links.
   data-year / data-pubtype feed the slide rule on the publications page.
 {% endcomment %}
 <div class="wl" id="{{ entry.key }}" data-year="{{ entry.year }}" data-pubtype="{{ entry.pubtype }}">
@@ -24,6 +24,9 @@
       {% endif %}
     </div>
   {% endif %}
+  <!-- Title -->
+  <div class="title">{{ entry.title }}</div>
+
   <!-- Author -->
   <div class="author">
     {% assign author_array_size = entry.author_array | size %}
@@ -120,9 +123,6 @@
       </i>
     {% endif %}
   </div>
-
-  <!-- Title -->
-  <div class="title">{{ entry.title }}</div>
 
   <!-- Venue -->
   {% if entry.abbr %}
